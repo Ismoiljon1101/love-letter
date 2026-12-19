@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160812">
+<title>For You</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e3b873' d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<canvas id="ambient" aria-hidden="true"></canvas>
+<div class="candle-glow" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<button class="sound-toggle" id="soundToggle" type="button" role="switch" aria-checked="false" aria-label="Turn sound on" title="Sound">
+  <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+    <line x1="22" y1="9" x2="16" y2="15"/>
+    <line x1="16" y1="9" x2="22" y2="15"/>
+  </svg>
+  <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+  </svg>
+</button>
+
+<section class="env-scene" id="envScene" aria-label="Envelope">
+  <div class="env-copy">
+    <p class="eyebrow" id="eyebrow">Sealed with care</p>
+    <h1 class="title" id="title">For You</h1>
+    <div class="flourish" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="envelope" id="envelope">
+    <div class="env-glow" aria-hidden="true"></div>
+    <div class="env-back" aria-hidden="true"></div>
+
+    <div class="env-letter" aria-hidden="true">
+      <span class="peek-script" id="peekScript">My Dearest,</span>
+      <span class="peek-line">I've started this letter more times than I can count.</span>
+      <span class="peek-line">Nothing felt big enough. Then I realized the truest thing</span>
+      <span class="peek-line">I could tell you is also the simplest: I'm glad it's you.</span>
+      <span class="peek-line">Every time, it's you.</span>
+    </div>
+
+    <svg class="env-front-svg" viewBox="0 0 560 370" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="envL" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7d2439"/><stop offset="1" stop-color="#531229"/>
+        </linearGradient>
+        <linearGradient id="envR" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#84283f"/><stop offset="1" stop-color="#56142a"/>
+        </linearGradient>
+        <linearGradient id="envB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#98314a"/><stop offset="1" stop-color="#691b32"/>
+        </linearGradient>
+      </defs>
+      <polygon points="0,0 280,205 0,370" fill="url(#envL)"/>
+      <polygon points="560,0 280,205 560,370" fill="url(#envR)"/>
+      <polygon points="0,370 280,188 560,370" fill="url(#envB)"/>
+      <path d="M0 370 L280 188 L560 370" fill="none" stroke="rgba(255,222,186,0.16)" stroke-width="1.5"/>
+      <path d="M0 0 L280 205 L0 370" fill="none" stroke="rgba(255,222,186,0.09)" stroke-width="1"/>
+      <path d="M560 0 L280 205 L560 370" fill="none" stroke="rgba(255,222,186,0.09)" stroke-width="1"/>
+    </svg>
+
+    <div class="env-flap" aria-hidden="true">
+      <div class="flap-face flap-front"></div>
+      <div class="flap-face flap-back"></div>
+    </div>
+
+    <button class="seal" id="seal" type="button" aria-label="Break the seal and open the letter">
+      <span class="seal-shine" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+      </svg>
+    </button>
+  </div>
+
+  <p class="hint" id="hint">
+    <span class="hint-line" aria-hidden="true"></span>
+    <span class="hint-text"><span id="hintMain">Press the seal to open</span><span class="hint-sub">Sound on</span></span>
+    <span class="hint-line" aria-hidden="true"></span>
+  </p>
+</section>
+
+<main>
+  <section class="letter-scene" id="letterScene" aria-hidden="true">
+    <div class="paper-stage" id="paperStage">
+      <article class="paper" id="paper" tabindex="-1">
+        <div class="paper-sheen" aria-hidden="true"></div>
+        <div class="paper-creases" aria-hidden="true"></div>
+
+        <div class="paper-ornament" aria-hidden="true">
+          <svg viewBox="0 0 92 18" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M2 9 H32"/><path d="M60 9 H90"/>
+            <path d="M46 3 C42 7 42 11 46 15 C50 11 50 7 46 3 Z" fill="currentColor" stroke="none"/>
+            <circle cx="37" cy="9" r="1.6" fill="currentColor" stroke="none"/>
+            <circle cx="55" cy="9" r="1.6" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <p class="paper-date" id="paperDate">For you, always</p>
+
+        <div class="letter-body" id="letterBody"></div>
+        <noscript><p class="letter-body"><span class="salutation">My Dearest,</span>Please enable JavaScript to open this letter.</p></noscript>
+      </article>
+    </div>
+
+    <div class="letter-actions" id="letterActions">
+      <button class="btn btn-heart" id="heartBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        Send a heart
+      </button>
+      <button class="btn btn-ghost" id="replayBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Seal it again
+      </button>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
